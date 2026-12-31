@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local data: database, backups, downloaded company list, logs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Telegram secrets must never be committed (they live outside the repo anyway)
+*.session
+*.session-journal
+*.dpapi
+telegram_credentials*
+telegram_allowlist*
+.env
+.env.*
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

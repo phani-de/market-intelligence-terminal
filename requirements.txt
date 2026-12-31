@@ -1,0 +1,7 @@
+# Market Intelligence Terminal: Python 3.10 or newer. All free and open source.
+fastapi>=0.110
+uvicorn>=0.29
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+curl_cffi>=0.7     # optional: makes requests look like Chrome to NSE/BSE/t.me (helps with bot protection)

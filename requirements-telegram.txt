@@ -1,0 +1,3 @@
+# Only for the Telegram ACCOUNT reader, after you approve the security review (SECURITY.md).
+# Pinned on purpose: review changes before upgrading, because this library holds the session.
+telethon==1.46.0

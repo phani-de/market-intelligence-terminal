@@ -1,0 +1,524 @@
+{
+ "note": "MOCK DATA: saved public posts from 30-31 Dec 2026 with made-up channel ids. Not live.",
+ "channels": [
+  {
+   "username": "share_market_news_livee",
+   "id": 900001,
+   "access_hash": 6300007,
+   "title": "share_market_news_livee",
+   "allowlisted": true,
+   "messages": [
+    {
+     "id": 170953,
+     "date": "2026-12-30T22:38:00+05:30",
+     "text": "H.G. INFRA ENGINEERING LTD : EXECUTES SPA TO ACQUIRE 100% STAKE IN BIKANER V PART D POWER TRANSMISSION 🤝\nH.G. Infra Engineering has executed a Share Purchase Agreement with REC Power Development and Consultancy to acquire a 100% equity stake in Bikaner V Part D Power Transmission Limited.\n• Deal Size / Stake: 100% equity stake comprising 50,000 equity shares at face value of INR 10 each, totaling INR 5.00 Lakhs"
+    },
+    {
+     "id": 170954,
+     "date": "2026-12-30T22:38:00+05:30",
+     "text": "BHARAT HEAVY ELECTRICALS LTD : SECURES LIMITED NOTICE TO PROCEED FOR IB THERMAL POWER STATION STAGE-III (RS 100-150 CR INITIAL) 🏆\nBharat Heavy Electricals Limited has received a Limited Notice to Proceed (LNTP) from Odisha Power Generation Corporation Limited for the main plant package of the IB Thermal Power Station Stage-III.\n• Value: Initial LNTP order valued between INR 100 to 150 Cr; subsequent main plant package valued between INR 8,000 to 10,000 Cr to be awarded post-LNTP completion"
+    },
+    {
+     "id": 170955,
+     "date": "2026-12-31T08:55:00+05:30",
+     "text": "CHINA MANUFACTURING PMI (DEC) ACTUAL: 49.5 VS 49.4 PREVIOUS; EST 49.5\nCHINESE COMPOSITE PMI (DEC) ACTUAL: 50.4 VS 50.0 PREVIOUS"
+    },
+    {
+     "id": 170957,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "KITEX GARMENTS:\nCO. TO DISCONTINUE FABRIC PROCESSING OPERATIONS AT KERALA FACILITY FROM DECEMBER 31;\nSHIFTS ACTIVITY TO TELANGANA"
+    },
+    {
+     "id": 170958,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "US TO LEVY 15% TARIFF ON REFINED COPPER STARTING JAN. 1, 2027"
+    },
+    {
+     "id": 170959,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "For Motherson Sumi Wiring\ncopper has accounted for 30-35% of RM basket"
+    },
+    {
+     "id": 170960,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "COPPER – US ANNOUNCES NEW IMPORT TARIFFS\nTARIFF ANNOUNCEMENT\n- US announces 15% refined copper import tariff.\n- LME copper surged as much as 8.1%."
+    },
+    {
+     "id": 170961,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "BRITANNIA INDUSTRIES:\nCO. APPROVE N. VENKATARAMAN’S APPOINTMENT AS DEPUTY MANAGING DIRECTOR UNTIL JULY 2030; HE HAS PREVIOUSLY WORKED WITH EICHER MOTORS AND HINDUSTAN AERONAUTICS"
+    },
+    {
+     "id": 170962,
+     "date": "2026-12-31T10:58:00+05:30",
+     "text": "VEDANTA:\nCO GROUP TARGETS $50B REVENUE AND $20B PROFIT IN TWO YEARS, DRIVEN BY CAPACITY EXPANSION ACROSS METALS, OIL & GAS, POWER, RENEWABLES AND TECHNOLOGY, WITH HINDUSTAN ZINC AIMING TO DOUBLE ZINC CAPACITY TO 2 MTPA"
+    },
+    {
+     "id": 170963,
+     "date": "2026-12-31T11:10:00+05:30",
+     "text": "INDIANS ARE INCREASINGLY TAKING LOANS TO FUND EVERYDAY SPENDING, RAISING CONCERNS OVER THEIR ABILITY TO REPAY, RBI WARNS: BLOOMBERG"
+    },
+    {
+     "id": 170964,
+     "date": "2026-12-31T11:14:00+05:30",
+     "text": "RAYMOND – ACQUIRES GERMANY'S DEHARDE GMBH\nACQUISITION DETAILS\n- Subsidiary JKMGAL signs Share Purchase Agreement.\n- Cash consideration: €2 million.\n- Estimated INR revenue equivalent: ₹415 Cr.\n- Accelerates entry into Airbus global supply chain.\nIMPACT: POSITIVE"
+    },
+    {
+     "id": 170965,
+     "date": "2026-12-31T11:14:00+05:30",
+     "text": "USL , UBL , CARLSBERG\nIndia cuts import duties on UK whisky, beer, rum and gin under trade deal ; REPORTS"
+    },
+    {
+     "id": 170966,
+     "date": "2026-12-31T11:14:00+05:30",
+     "text": "US TO IMPOSE 15% TARIFF ON REFINED COPPER\nJAN 1, 2027\nIndia is a copper-deficient nation, importing over $14 billion worth of copper products annually-So no major impact\nbut mixed reactions can be expected...look at Hind Copper, Hindalco (Its in aluminum though), cable wire stocks"
+    },
+    {
+     "id": 170968,
+     "date": "2026-12-31T11:14:00+05:30",
+     "text": "Ather Energy begins trial production at its AURIC facility in Maharashtra, with the first Konarc rolling out. The plant is planned to have an annual capacity of 5 lakh units."
+    },
+    {
+     "id": 170969,
+     "date": "2026-12-31T11:14:00+05:30",
+     "text": "KALYAN JEWELLERS:\nCO MARGINS TO BE IMPACTED CHANNEL CHECKS TV\nREVENUE GROWTH TO BE LOWER AT 23% VS 31%"
+    },
+    {
+     "id": 170970,
+     "date": "2026-12-31T11:31:00+05:30",
+     "text": "GREAVES COTTON – AMPERE MAGNUS GMAX ACHIEVES ENDURANCE MILESTONE\nKEY HIGHLIGHTS\n- Magnus GMax completes India's East-to-West expedition.\n- First electric scooter to achieve this milestone."
+    },
+    {
+     "id": 170971,
+     "date": "2026-12-31T11:31:00+05:30",
+     "text": "TEJAS NETWORKS – BACK-TO-BACK ORDER WINS\nINTERNATIONAL ORDER – 30 DECEMBER\n- Secures international order worth US$77 Mn.\n- Approximate INR value: ₹730 Cr.\n- Scope includes 4G telecom equipment, software and services."
+    },
+    {
+     "id": 170972,
+     "date": "2026-12-31T11:49:00+05:30",
+     "text": "LODHA DEVELOPERS:\nCO ALLOTTED 20,000 SECURED NON-CONVERTIBLE DEBENTURES AGGREGATING TO ₹200 CRORE; DEBENTURES TO BE LISTED ON NSE; MATURITY DATE SET FOR DECEMBER 31, 2029."
+    },
+    {
+     "id": 170973,
+     "date": "2026-12-31T11:49:00+05:30",
+     "text": "ALEMBIC PHARMACEUTICALS LTD : RECEIVES USFDA FINAL APPROVAL FOR TERIPARATIDE INJECTION 💊\nAlembic Pharmaceuticals has secured final approval from the US Food and Drug Administration (USFDA) for its Abbreviated New Drug Application (ANDA) for Teriparatide Injection.\n• Market Size: Estimated market size of US$ 487 million for the twelve months ended September 2026 according to IQVIA."
+    },
+    {
+     "id": 170974,
+     "date": "2026-12-31T12:13:00+05:30",
+     "text": "WAKEFIT:\nCO WILL MAINTAIN A BALANCE BETWEEN VOLUME AND VALUE GROWTH\nCO EXPECT 10% VOLUME GROWTH"
+    },
+    {
+     "id": 170975,
+     "date": "2026-12-31T12:13:00+05:30",
+     "text": "ADANI ENTERPRISES – 5 MW WIND TURBINE ALMM ENLISTMENT\n1. KEY DEVELOPMENT\n- Adani New Industries secures MNRE enlistment\n- Orders of approximately 1,000 MW secured"
+    },
+    {
+     "id": 170976,
+     "date": "2026-12-31T14:52:00+05:30",
+     "text": "ET NOW NEWS BREAK CONFIRMED BIMA SUGAM ADDS INSURANCE RENEWALS FOR CARS AND TWO-WHEELERS\nInsurers now offer renewal policies for existing cars and two-wheelers on the platform"
+    },
+    {
+     "id": 170977,
+     "date": "2026-12-31T14:52:00+05:30",
+     "text": "DATA PATTERNS (INDIA) LIMITED : SECURES RS 148 CR ORDER FROM LRDE FOR RADAR SYSTEM 🏆\nData Patterns (India) Limited has bagged a domestic contract worth Rs. 148.17 Crores from the Electronics & Radar Development Establishment (LRDE) for the supply of radar systems."
+    },
+    {
+     "id": 170978,
+     "date": "2026-12-31T16:47:00+05:30",
+     "text": "CHEMPLAST SANMAR: CO COMMENCEMENT OF COMMERCIAL PRODUCTION; R32 REFRIGERANT GAS PRODUCTION BEGINS AT METTUR PLANT; DATE OF COMMENCEMENT IS DECEMBER 31, 2026 AT 9.41 AM (IST)"
+    },
+    {
+     "id": 170979,
+     "date": "2026-12-31T16:47:00+05:30",
+     "text": "HFCL: CO REVISES COMPLETION TIMELINE FOR FIVE DEFENCE BUSINESS RESTRUCTURING TRANSACTIONS TO JUNE 30, 2027, FROM EARLIER 2026 TARGET"
+    },
+    {
+     "id": 170980,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "HATSUN AGRO PRODUCT: CO CROSSES 5,000 RETAIL STORES ACROSS ITS FORMATS, EXPANDING DIRECT-TO-CONSUMER REACH"
+    },
+    {
+     "id": 170981,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "TRANSPORT CORPORATION OF INDIA: CO WHOLLY OWNED SUBSIDIARY TCI INTERNATIONAL LOGISTICS (SHANGHAI) CO., LTD. INCORPORATED IN CHINA ON DECEMBER 29, 2026; UPDATE FOLLOWS EARLIER INTIMATION ON SEPTEMBER 29, 2026."
+    },
+    {
+     "id": 170982,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "OSWAL PUMPS: CO SUBSIDIARY RECEIVES ₹67.42 CRORE LOI FROM JDVVNL FOR ROOFTOP SOLAR PROJECT COVERING 11,524 CONSUMERS; COMPLETION EXPECTED WITHIN 6 MONTHS."
+    },
+    {
+     "id": 170983,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "CUPID: CO EXPECTS RECORD Q3 FY27 REVENUE OF OVER ₹281 CRORE, WITH HIGHEST-EVER EBITDA AND PAT; EXPECTS TO EXCEED FY27 REVENUE AND PAT GUIDANCE OF ₹880 CRORE AND ₹275 CRORE"
+    },
+    {
+     "id": 170984,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "AMBUJA CEMENTS: CO COMMISSIONS 1.2 MTPA BATHINDA BROWNFIELD AND 2 MTPA GHODAWAT GREENFIELD PROJECTS; CONSOLIDATED CEMENT CAPACITY RISES TO 116.65 MTPA"
+    },
+    {
+     "id": 170985,
+     "date": "2026-12-31T17:39:00+05:30",
+     "text": "GODAWARI POWER AND ISPAT: CO RECEIVES ENVIRONMENTAL CLEARANCE FOR 2.2 MTPA GREENFIELD INTEGRATED STEEL PLANT IN CHHATTISGARH"
+    },
+    {
+     "id": 170986,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "LLOYDS METALS AND ENERGY: CO'S SUBSIDIARY THRIVENI EARTHMOVERS INCORPORATES WHOLLY OWNED SUBSIDIARY IN DUBAI WITH AED 50,000 CAPITAL FOR INTERNATIONAL INVESTMENTS"
+    },
+    {
+     "id": 170987,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "LARSEN & TOUBRO: CO COMPLETES BUSINESS TRANSFER AGREEMENT WITH VYOMA.AI LIMITED; TRANSFERS DATA CENTER AND CLOUD SERVICES BUSINESS FOR ₹1,275 CRORE; SELLS 100% STAKE IN L&T NETWORK SERVICES PRIVATE LIMITED FOR ₹15.71 CRORE"
+    },
+    {
+     "id": 170988,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "LARSEN & TOUBRO: CO COMPLETES ₹1,275 CRORE TRANSFER OF DATA CENTER AND CLOUD SERVICES BUSINESS TO VYOMA AND SELLS 100% STAKE IN LTNSPL TO VYOMA FOR ₹15.71 CRORE"
+    },
+    {
+     "id": 170989,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "RNIT AI SOLUTIONS:\nCO RECEIVES PAID PILOT ORDER FROM ANDHRA PRADESH GOVERNMENT FOR AI-BASED ATTENDANCE SYSTEM ACROSS 519 ITIS; 2-MONTH PILOT STARTS JANUARY 01, 2027, WITH CHARGES BASED ON ACTUAL USAGE"
+    },
+    {
+     "id": 170990,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "FAZE THREE:\nCO SUBMITS APPLICATION TO MIGRATE FROM PLI SCHEME ROUND 3 TO ROUND 4 FOR MMF FABRICS AND TECHNICAL TEXTILES; INCENTIVE PERIOD EXTENDED TO FY34"
+    },
+    {
+     "id": 170991,
+     "date": "2026-12-31T18:27:00+05:30",
+     "text": "GUJARAT THEMIS BIOSYN:\nCO EXTENDS EXPECTED COMPLETION TIMELINE FOR SANOFI PRODUCTS PORTFOLIO ACQUISITION TO FEBRUARY 2027 DUE TO DELAY IN FRENCH REGULATORY AND FDI APPROVALS"
+    },
+    {
+     "id": 170992,
+     "date": "2026-12-31T18:42:00+05:30",
+     "text": "BREAKING : Nifty 50 is set to end its generational 10 year winning streak, it will be the first red year since 2015\n2016 to 2025: Up 229% which is about 12.6% a year"
+    }
+   ]
+  },
+  {
+   "username": "marketindexviews",
+   "id": 900002,
+   "access_hash": 6300014,
+   "title": "MarketIndexViews",
+   "allowlisted": true,
+   "messages": [
+    {
+     "id": 112295,
+     "date": "2026-12-31T13:56:00+05:30",
+     "text": "Afcons To Inox Wind: Rs 1 Lakh Invested In These 10 Stocks At The Start Of The Year Is Now Worth As Little As Rs 35,760\n📝 Afcons Infrastructure, PNC Infratech, EPACK Durable and Latent View Analytics are among the worst performers in 2026, with shares falling between 55% and 64% amid earnings pressure, execution delays and company-specific setbacks.\n📰 NDTV Profit"
+    },
+    {
+     "id": 112296,
+     "date": "2026-12-31T14:25:00+05:30",
+     "text": "US markets today: Palantir shares m-cap top $500 bn as stock doubles from June lows: Can it join $1 trn club in 2027?\n📝 Palantir briefly topped a $500 billion market value as shares hit a record, fueled by AI demand and strong contract wins.\n📰 Mint Markets"
+    },
+    {
+     "id": 112297,
+     "date": "2026-12-31T15:02:00+05:30",
+     "text": "CCI clears Blackstone-backed ASK Group's acquisition of SageOne Investment Managers\n📝 The proposed combination will bring together institutional distribution and a research-led investment approach\n📰 BusinessLine"
+    },
+    {
+     "id": 112298,
+     "date": "2026-12-31T15:02:00+05:30",
+     "text": "Expert view: Nifty valuations attractive; Budget 2027, 8th Pay Commission could spur growth, says Head of Research at Emkay Investment Managers\n📝 At 20 times trailing twelve-month earnings, the Nifty 50 continues to offer very attractive valuations, said Javeri.\n📰 ET NOW Markets"
+    },
+    {
+     "id": 112299,
+     "date": "2026-12-31T16:00:00+05:30",
+     "text": "Dilip Buildcon shares rally nearly 14% in their biggest 1-day jump since Feb on heavy volumes, but snap a 3-year rally\n📝 Dilip Buildcon shares surged 15.3% to ₹387 on December 31, 2026, as trading volumes rose sharply. The company reported a record ₹33,081 crore order book, stronger quarterly revenue and profitability, and reiterated 30% FY27 standalone revenue growth guidance.\n📰 Mint Markets"
+    },
+    {
+     "id": 112300,
+     "date": "2026-12-31T16:00:00+05:30",
+     "text": "Budget 2027: What Rs 100 Bought In 2016 Vs 2026, And The Inflation Your Tax Slabs Ignore\n📝 The Budget will be presented on Feb. 1.\n📰 NDTV Profit"
+    },
+    {
+     "id": 112301,
+     "date": "2026-12-31T16:17:00+05:30",
+     "text": "Rupee ends 2026 down 4% against dollar after volatile year, recovers from record low\n📝 The currency closed at ₹93.46 per dollar on Thursday after touching an all-time low of ₹96.96 in May.\n📰 BusinessLine"
+    },
+    {
+     "id": 112302,
+     "date": "2026-12-31T16:58:00+05:30",
+     "text": "From Laurus Labs’ 140% Rally To Swiggy’s 48% Crash: The Midcap Winners And Losers Of 2026\n📝 Sectorally, pharmaceuticals emerged as a major outperformer, with the Nifty Pharma index climbing 37.1%.\n📰 NDTV Profit"
+    },
+    {
+     "id": 112303,
+     "date": "2026-12-31T18:14:00+05:30",
+     "text": "India Grew 11.9% In The Year After Covid Slump, Fastest In 70 Years: What Revised GDP Data Shows\n📝 Under the old series, with 2011-12 as the base year, growth was estimated at 9.7% for 2021-22.\n📰 NDTV Profit"
+    },
+    {
+     "id": 112304,
+     "date": "2026-12-31T18:56:00+05:30",
+     "text": "📊 #MarketIn2026: A Year Of Mixed Fortunes For #DalalStreet!\n📉 Indian markets break a 10-year streak of annual gains, with large caps underperforming while small caps and pharma emerge as outperformers. Here's your year-end market wrap!"
+    },
+    {
+     "id": 112308,
+     "date": "2026-12-31T18:57:00+05:30",
+     "text": "DII MONEY DOMINATES DECEMBER\nDIIs pumped ₹38,107 Cr into Indian equities this month, while FIIs stayed net buyers at just ₹995 Cr 📊"
+    },
+    {
+     "id": 112309,
+     "date": "2026-12-31T18:57:00+05:30",
+     "text": "#FiscalDeficitData | Apr-Nov Fiscal Deficit ₹10.71 Lk Cr Vs ₹9.76 Lk Cr (YoY)\n➡️ April-November #FiscalDeficit Reaches 63.2% Of Fiscal Year Target"
+    },
+    {
+     "id": 112310,
+     "date": "2026-12-31T18:58:00+05:30",
+     "text": "#JustIn | #Cupid Says Co Expects Record Q3 FY27 Revenue Of Over ₹281 Cr\n➡️ Company Expects Highest-Ever Quarterly EBITDA & PAT In Q3 FY27"
+    },
+    {
+     "id": 112311,
+     "date": "2026-12-31T18:58:00+05:30",
+     "text": "📊 India’s GDP Growth Revised Higher In The New Back Series!\nFY22 GDP growth has been revised to 11.9%, the highest since 1951. FY23 growth has also been revised sharply higher to 10.6% from 7.3%."
+    },
+    {
+     "id": 112312,
+     "date": "2026-12-31T19:02:00+05:30",
+     "text": "20 Shares Each For 3,866 People: Anand Rathi’s Rs 19-Crore New Year Gift To Staff And Household Help\n📝 Anand Rathi revenue increased 8.5% to Rs 297 crore.\n📰 NDTV Profit"
+    },
+    {
+     "id": 112313,
+     "date": "2026-12-31T19:30:00+05:30",
+     "text": "#NewsAlert | MoSPI releases back series data from 1950-51 to 2022-23\nReal GDP growth at 10.6% in 2022-23 with new base; real GDP growth at 11.9% in 2021-22 with new base"
+    },
+    {
+     "id": 112314,
+     "date": "2026-12-31T21:24:00+05:30",
+     "text": "RBI Hiked, But Did PPF And Sukanya Samriddhi Rates Rise? Check Small Savings Rates For Jan-March 2027\n📝 PPF will continue to offer 7.1% interest.\n📰 NDTV Profit"
+    }
+   ]
+  },
+  {
+   "username": "cnbc_tv18",
+   "id": 900003,
+   "access_hash": 6300021,
+   "title": "cnbc_tv18",
+   "allowlisted": true,
+   "messages": [
+    {
+     "id": 54133,
+     "date": "2026-12-31T18:48:00+05:30",
+     "text": "₹5,070 crore floating solar push: Inside India’s PM-SSY blueprint for 5,000 MW storage-backed clean power\nMNRE has rolled out implementation guidelines for the Pradhan Mantri Surya Sarovar Yojana (PM-SSY)."
+    },
+    {
+     "id": 54134,
+     "date": "2026-12-31T18:49:00+05:30",
+     "text": "It’s cheaper to ring in 2027 from a Bangkok hotel than spend a night in this Indian city\nVaranasi hotel prices for New Year Eve surpass luxury stays in Bangkok."
+    },
+    {
+     "id": 54135,
+     "date": "2026-12-31T18:56:00+05:30",
+     "text": "📈 Stocks to Watch for January 1: Cupid, HDFC Life, Axis Bank, Adani Energy Solutions and more\nFrom Cupid expecting to report its highest-ever quarterly revenue of over ₹281 crore in Q3 FY27 to HDFC Life Insurance receiving a GST demand order of ₹255 crore, here are the stocks to track ahead of Friday's trading session."
+    },
+    {
+     "id": 54136,
+     "date": "2026-12-31T19:49:00+05:30",
+     "text": "Nifty Outlook for January 1: Bulls aim to extend optimism into 2027 as real market test begins\nFor the week so far, the Nifty 50 index is absolutely flat courtesy of Thursday's recovery."
+    },
+    {
+     "id": 54137,
+     "date": "2026-12-31T19:50:00+05:30",
+     "text": "Why can foreign banks own Indian lenders, but not domestic conglomerates? Ex-RBI Dy Governor questions policy\nFormer RBI Deputy Governor S.S. Mundra has questioned the restrictions on domestic business groups owning Indian banks."
+    },
+    {
+     "id": 54138,
+     "date": "2026-12-31T20:05:00+05:30",
+     "text": "🌍 2026 in 12 moments: World events that made global headlines\nFrom the Iran conflict and major elections to natural disasters, Artemis II and the FIFA World Cup."
+    },
+    {
+     "id": 54139,
+     "date": "2026-12-31T20:30:00+05:30",
+     "text": "📊 FIIs, DIIs turn net buyers on last trading day of 2026; foreign investors pump in ₹1,493 crore\nFIIs and DIIs turned net buyers of Indian equities on December 31, 2026, as Sensex and Nifty closed the year with strong gains."
+    },
+    {
+     "id": 54140,
+     "date": "2026-12-31T20:31:00+05:30",
+     "text": "🎬 Theatre wrap: From Mysaa to Asareeri, what to watch in the first week of 2027"
+    },
+    {
+     "id": 54141,
+     "date": "2026-12-31T20:32:00+05:30",
+     "text": "🏦 SBI may continue holding YES Bank shares, says former chairman Rajnish Kumar\nFormer SBI chairman Rajnish Kumar says the decision to sell or retain the bank’s YES Bank stake rests entirely with its treasury department, adding there is no compulsion to exit the investment."
+    },
+    {
+     "id": 54142,
+     "date": "2026-12-31T20:34:00+05:30",
+     "text": "💬 'Nobody can threaten me' to 'I don’t make reels': Tukaram Mundhe's top quotes of 2026\nTukaram Mundhe took charge as Commissioner of the Maharashtra FDA in May 2026."
+    },
+    {
+     "id": 54143,
+     "date": "2026-12-31T20:45:00+05:30",
+     "text": "🤝 Muslim contractor in Belagavi builds Hanuman temple, funds annual fair"
+    },
+    {
+     "id": 54144,
+     "date": "2026-12-31T21:02:00+05:30",
+     "text": "From ‘slopaganda’ to ‘pervert glasses’: 5 words that captured the mood of 2026"
+    },
+    {
+     "id": 54145,
+     "date": "2026-12-31T21:02:00+05:30",
+     "text": "🌍 Environmental disasters of 2026: The floods, fires and heatwaves that scarred the planet"
+    },
+    {
+     "id": 54146,
+     "date": "2026-12-31T21:29:00+05:30",
+     "text": "🚨 US Stock Market Today: Wall Street falls for fourth day as oil jumps 6% on Iran tensions\nThe S&P 500 fell 0.4%, while the Nasdaq Composite lost 0.5%."
+    },
+    {
+     "id": 54147,
+     "date": "2026-12-31T21:30:00+05:30",
+     "text": "14 observations on Indian markets in 2026, and what they could mean for equities in 2027\nIndia's economy and corporate earnings delivered strong growth in 2026, but equities struggled amid rich valuations, foreign outflows and record fundraising."
+    },
+    {
+     "id": 54148,
+     "date": "2026-12-31T21:31:00+05:30",
+     "text": "Tata Sons listing needs amicable settlement, frothy IPOs risk market maturity: N. Venkatram\nFormer Deloitte South Asia CEO N. Venkatram flags AI bubble risks."
+    },
+    {
+     "id": 54149,
+     "date": "2026-12-31T21:36:00+05:30",
+     "text": "🎆 First into 2027: From Kiritimati to Tokyo, the places already ringing in the New Year"
+    },
+    {
+     "id": 54150,
+     "date": "2026-12-31T22:05:00+05:30",
+     "text": "😂 From ‘67’ to Ravi Kishan: 10 memes that took over India's internet in 2026"
+    },
+    {
+     "id": 54151,
+     "date": "2026-12-31T22:31:00+05:30",
+     "text": "🕯️ Warren Buffett, Ajit Pawar, Khamenei: Business tycoons and political leaders we lost in 2026"
+    }
+   ]
+  },
+  {
+   "username": "moneycontrolcom",
+   "id": 900004,
+   "access_hash": 6300028,
+   "title": "moneycontrolcom",
+   "allowlisted": true,
+   "messages": [
+    {
+     "id": 105637,
+     "date": "2026-12-31T11:23:00+05:30",
+     "text": "Hindustan Copper shares surge 10%, Hindalco jumps 5% as Trump’s tariffs send copper prices soaring\n-Hindustan Copper and Hindalco shares surged on Thursday.\n-Global copper prices rallied following new US tariffs.\n-Trump announced a 15 percent tariff on refined copper."
+    },
+    {
+     "id": 105638,
+     "date": "2026-12-31T11:58:00+05:30",
+     "text": "Fresh tariff cuts under India-UK trade deal from January 1: Johnnie Walker, Glenfiddich, Rolls-Royce and Charlotte Tilbury could get cheaper\nCustoms duties on over 3,000 tariff lines from the UK to come down from January 1"
+    },
+    {
+     "id": 105639,
+     "date": "2026-12-31T12:22:00+05:30",
+     "text": "Cupid shares hit 20% lower circuit for second day, multibagger stock plunges 38% in just two sessions\nThursday's decline follows a massive 23 percent crash in the previous trading session, the marking the multibagger stock’s biggest single day fall in its history."
+    },
+    {
+     "id": 105640,
+     "date": "2026-12-31T13:00:00+05:30",
+     "text": "India's tech sector added around 260,000 jobs in 2026, GCCs up to 150,000\n- India IT sector added 2.6L professionals in CY2026.\n- Hiring focused on AI, cloud, and cybersecurity."
+    },
+    {
+     "id": 105641,
+     "date": "2026-12-31T13:02:00+05:30",
+     "text": "Trump signs Chinese car ban bill in fresh risk to trade ties\n-Trump signed a bill banning Chinese cars from the US market.\n-The law prohibits Chinese auto imports for 15 years."
+    },
+    {
+     "id": 105642,
+     "date": "2026-12-31T13:24:00+05:30",
+     "text": "All five southern state CMs to attend WEF Davos as race for investment heats up\n- Five southern CMs likely to attend WEF Davos in Jan 2027."
+    },
+    {
+     "id": 105643,
+     "date": "2026-12-31T13:25:00+05:30",
+     "text": "Vijay likely to attend WEF Davos, would be first Tamil Nadu CM to participate\nFresh off trips to the UK and Norway, Vijay will lead a high-level delegation to Davos to pitch Tamil Nadu"
+    },
+    {
+     "id": 105644,
+     "date": "2026-12-31T13:31:00+05:30",
+     "text": "Andhra Pradesh plans quantum cybersecurity task force as India prepares for encryption threats\n- AP to set up Joint PQC Task Force for quantum-safe security."
+    },
+    {
+     "id": 105645,
+     "date": "2026-12-31T14:07:00+05:30",
+     "text": "After Dixon-HKC setback, electronics industry fears more China hurdles in 2027\n-China tightens export controls on tech to counter China Plus One.\n-New Chinese decrees threaten Indian manufacturing plans."
+    },
+    {
+     "id": 105646,
+     "date": "2026-12-31T14:28:00+05:30",
+     "text": "From gold and LPG to cyber fraud and AI: What India searched for in 2026\n- Gold and LPG drove surge in India's search trends in 2026."
+    },
+    {
+     "id": 105647,
+     "date": "2026-12-31T15:46:00+05:30",
+     "text": "Closing Bell 🔔 | D-Street ends 2026 on a high; Sensex jumps 600 points, Nifty settles above 25,200\nCatch all the key market developments in today's Closing Bell."
+    },
+    {
+     "id": 105648,
+     "date": "2026-12-31T16:02:00+05:30",
+     "text": "Indian rupee set for worst month since March as dollar, oil harden\n- Indian rupee hits a six-week low against the dollar.\n- Rising oil prices and Fed rate hike fears weigh on rupee."
+    },
+    {
+     "id": 105649,
+     "date": "2026-12-31T16:33:00+05:30",
+     "text": "It’s that time of the year! An A–Z of the buzzwords that made headlines in 2026, brought to you by our tech and startups team."
+    },
+    {
+     "id": 105650,
+     "date": "2026-12-31T17:14:00+05:30",
+     "text": "India's economy was more resilient than previously anticipated; Covid-era GDP contraction revised down to 4.1%\n-India GDP contraction in FY21 revised to 4.1 percent."
+    },
+    {
+     "id": 105651,
+     "date": "2026-12-31T18:42:00+05:30",
+     "text": "Home sales rise 1% as new launches hit record high in 2026; Delhi-NCR home prices jump 12%: Report\n-Housing sales in seven major cities rose 1% in 2026."
+    },
+    {
+     "id": 105652,
+     "date": "2026-12-31T19:31:00+05:30",
+     "text": "India's GDP deflator inflation fell to 0.7% in FY26, lowest in 50 years, new back series shows"
+    },
+    {
+     "id": 105653,
+     "date": "2026-12-31T20:20:00+05:30",
+     "text": "SEBI tightens fund utilisation rules for listed companies, mandates quarterly disclosures of monitoring report\nSEBI tightens fund utilisation rules for listed firms.\nQuarterly monitoring reports required within 45 to 60 days."
+    },
+    {
+     "id": 105654,
+     "date": "2026-12-31T20:57:00+05:30",
+     "text": "IRDAI extends deadline for insurance distribution reforms panel report to January 31\n-IRDAI extends insurance reforms panel deadline to Jan 31, 2027."
+    }
+   ]
+  },
+  {
+   "username": "not_authorised_channel",
+   "id": 900099,
+   "access_hash": 1,
+   "title": "Not authorised",
+   "allowlisted": false,
+   "messages": [
+    {
+     "id": 1,
+     "date": "2026-12-31T10:00:00+05:30",
+     "text": "MOCK: this must never be read"
+    }
+   ]
+  }
+ ],
+ "spoofed": {
+  "inject_into": "marketindexviews",
+  "claims_channel_id": 900099,
+  "message": {
+   "id": 999999,
+   "date": "2026-12-31T10:00:00+05:30",
+   "text": "MOCK: spoofed channel id"
+  }
+ }
+}
