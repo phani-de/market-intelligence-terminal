@@ -77,3 +77,13 @@ def test_dashboard_page_served(client):
     c, _ = client
     assert "Market Intelligence" in c.get("/").text
     assert c.get("/static/app.js").status_code == 200
+
+
+def test_port_check_detects_a_busy_port():
+    import socket
+    from mit.cli import port_in_use
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0)); s.listen()
+        busy = s.getsockname()[1]
+        assert port_in_use(busy)
+    assert not port_in_use(busy)

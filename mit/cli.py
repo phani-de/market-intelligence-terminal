@@ -1,6 +1,7 @@
 """Command line.
 
   python -m mit.cli serve --mock         dashboard on mock data (no internet, no Telegram account)
+  python -m mit.cli serve --port 8060    use another port if 8050 is taken
   python -m mit.cli serve                live: NSE + public channels you turn on in Settings
   python -m mit.cli refresh-symbols      download NSE's company list (do this once a day)
   python -m mit.cli check-ai             is the local model (Ollama) ready?
@@ -12,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import logging
+import socket
+import sys
 import threading
 import webbrowser
 
@@ -27,11 +30,25 @@ def _terminal(mode: str):
     return Terminal(s, mode, con, from_settings(s)), s
 
 
+def port_in_use(port: int, host: str = "127.0.0.1") -> bool:
+    """True if something already answers on host:port, or the port can't be bound."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as c:
+        c.settimeout(0.5)
+        if c.connect_ex((host, port)) == 0:
+            return True
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as b:
+        try:
+            b.bind((host, port))
+        except OSError:
+            return True
+    return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="mit.cli")
     ap.add_argument("cmd", choices=["serve", "once", "refresh-symbols", "check-ai"])
     ap.add_argument("--mock", action="store_true", help="use mock data and data/mock.db")
-    ap.add_argument("--port", type=int)
+    ap.add_argument("--port", type=int, help="dashboard port on 127.0.0.1 (default 8050, or MIT_PORT)")
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -50,6 +67,14 @@ def main(argv=None):
         print(from_settings(config.load()).status())
         return
     mode = "mock" if a.mock else "live"
+    if a.cmd == "serve":
+        port = a.port or config.load().port
+        if not 1 <= port <= 65535:
+            sys.exit(f"--port must be between 1 and 65535, not {port}")
+        if port_in_use(port):
+            sys.exit(f"Port {port} is already in use on this computer (another app, or the terminal already "
+                     f"running). Pick another port, for example:  python -m mit.cli serve{' --mock' if a.mock else ''} "
+                     f"--port {port + 1 if port < 65535 else 8051}")
     term, s = _terminal(mode)
     if a.cmd == "once":
         out = term.cycle()

@@ -18,7 +18,7 @@ class Settings:
     db_path: Path = DATA / "terminal.db"
     mock_db_path: Path = DATA / "mock.db"
     host: str = "127.0.0.1"                     # never listen on the network by default
-    port: int = int(os.getenv("MIT_PORT", "8000"))
+    port: int = int(os.getenv("MIT_PORT", "8050"))   # 8000 is often taken by other local apps
     poll_seconds: int = int(os.getenv("MIT_POLL_SECONDS", "60"))
     # AI: a free local model through Ollama. Nothing paid is used unless you change this yourself.
     ai_provider: str = os.getenv("MIT_AI_PROVIDER", "ollama")      # ollama | none

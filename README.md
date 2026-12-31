@@ -7,8 +7,12 @@ holdings and watchlists (P1 to P4) separately from which way it points
 (sentiment), and writes a nine-field report with a free local AI model.
 
 Everything runs on your Windows laptop. Nothing is sent to a paid service. The
-Telegram account reader is strictly read-only and stays off until you approve
-it (see [SECURITY.md](SECURITY.md)).
+Telegram account reader is strictly read-only, will use a separate Telegram
+account (never your personal one), and stays off until you approve it (see
+[SECURITY.md](SECURITY.md)).
+
+If another app already uses the port, start with `--port`, for example
+`python -m mit.cli serve --mock --port 8060`; the terminal says so if a port is taken.
 
 > Status (1 Jan 2027): mock mode and the full pipeline are tested; live NSE and
 > public-channel reading reuse the stock-intel prototype's fetchers. BSE
@@ -24,7 +28,7 @@ cd market-intelligence-terminal
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 pip install -r requirements.txt
-python -m mit.cli serve --mock         # opens http://127.0.0.1:8000 with MOCK data
+python -m mit.cli serve --mock         # opens http://127.0.0.1:8050 with MOCK data
 ```
 
 Mock mode replays saved NSE filings and saved public Telegram posts from 30-31
@@ -120,10 +124,10 @@ API, and the rule scorer against hand-labelled sets from 30-31 Dec.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `MIT_PORT` | 8000 | Dashboard port (always 127.0.0.1) |
+| `MIT_PORT` | 8050 | Dashboard port (always 127.0.0.1); `--port` overrides it |
 | `MIT_POLL_SECONDS` | 60 | Seconds between fetches in live mode |
 | `MIT_AI_PROVIDER` | ollama | `ollama` or `none` |
 | `MIT_OLLAMA_MODEL` | qwen2.5:7b | Any model you have pulled in Ollama |
 | `MIT_USE_BSE` | off | `1` to try BSE (it refused automated requests in tests) |
 | `MIT_PROXY` | none | HTTP proxy if your network cuts Python's connections |
-| `MIT_TELEGRAM_ACCOUNT` | off | Only `approved`, after the SECURITY.md checklist |
+| `MIT_TELEGRAM_ACCOUNT` | off | Only `approved`, after the SECURITY.md checklist, with the separate account |

@@ -78,12 +78,30 @@ runs only when **all** of these are true:
 The dashboard cannot add account channels or log in; only the login tool in
 your own terminal can.
 
+## The separate account
+
+The owner chose (1 Jan 2027) to use a separate Telegram account for this app,
+not the personal one. That way, even the worst case (a stolen session file or
+a bug) exposes only an account that holds nothing private. Setting it up is
+done by the owner, by hand, in the official Telegram app:
+
+1. Create a new Telegram account with a phone number other than your personal one.
+2. In the Telegram app on that account, join only the news channels you want read. The terminal never joins channels.
+3. Turn on two-step verification (Settings > Privacy and Security).
+4. Leave it with no contacts and no private chats.
+5. Signed in as that account, create the API ID and hash at my.telegram.org.
+6. Only after the checklist below: `pip install -r requirements-telegram.txt`, then
+   `python -m mit.telegram.login setup` with that account's number, then `allow` and `pin` the channels.
+
+Telegram may limit new accounts that use API clients; if that happens it
+affects only this separate account.
+
 ## Review checklist before connecting an account
 
 - [ ] Read `mit/telegram/readonly.py`, `mit/telegram/guard.py` and `mit/telegram/login.py`.
 - [ ] `python -m pytest` passes on your PC.
 - [ ] `python -m mit.cli serve --mock` looks right.
-- [ ] Decide which account: a separate account used only for this app is safer than your personal one.
+- [ ] Use the separate Telegram account (chosen 1 Jan 2027), never your personal one: see "The separate account" below.
 - [ ] Two-step verification is on for that account.
 - [ ] You created the API ID and hash yourself at my.telegram.org.
 - [ ] `python -m mit.telegram.login show` lists only channels you approve, each pinned.
