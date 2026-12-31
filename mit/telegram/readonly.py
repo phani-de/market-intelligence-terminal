@@ -9,9 +9,9 @@ call appears in the package.
 
 Layered safeguards (see SECURITY.md):
   1. Minimal code: only connect, is_user_authorized, iter_messages, disconnect.
-  2. guard.py: the Telethon client class itself refuses every request type
-     except reading channel history (plus Telethon's login-state and config
-     checks), before anything leaves the computer.
+  2. guard.py: the Telethon client itself refuses everything except reading
+     the history of the pinned channels (plus login-state and config checks),
+     both when a request is made and again on its bytes before encryption.
   3. A guard object wraps the Telethon client; any other attribute raises
      PermissionError, and iter_messages only accepts pinned allowlisted peers.
   4. Allowlist of channel ids pinned once by the user; no discovery, no
@@ -74,9 +74,11 @@ class _ReadOnlyClient:
         object.__setattr__(self, "_c", client)
         object.__setattr__(self, "_peers", tuple(allowed_peers))
 
-    def __getattr__(self, name):
+    def __getattribute__(self, name):            # covers _c too, so the raw client can't be taken out by name
         if name in _ReadOnlyClient.ALLOWED:
             return getattr(object.__getattribute__(self, "_c"), name)
+        if name == "iter_messages" or (name.startswith("__") and name.endswith("__")):
+            return object.__getattribute__(self, name)
         raise PermissionError(f"Telegram call '{name}' is not allowed by the read-only adapter")
 
     def __setattr__(self, name, value):
@@ -90,10 +92,11 @@ class _ReadOnlyClient:
         return object.__getattribute__(self, "_c").iter_messages(peer, limit=limit, min_id=min_id)
 
 
-def _real_client(creds: Credentials):
+def _real_client(creds: Credentials, channels: Iterable[AllowedChannel] = ()):
     from telethon.sessions import StringSession
     from .guard import READER_REQUESTS, guarded_client_class
-    cls = guarded_client_class(READER_REQUESTS)          # request-level allowlist, see guard.py
+    pinned = [(c.id, c.access_hash) for c in channels if c.pinned]
+    cls = guarded_client_class(READER_REQUESTS, channels=pinned)      # no channels: nothing can be read
     return cls(StringSession(creds.session), creds.api_id, creds.api_hash,
                receive_updates=False, catch_up=False)
 
@@ -114,7 +117,7 @@ class ReadOnlyTelegramReader:
 
     def __init__(self, allowlist: list[AllowedChannel] | None = None,
                  creds_loader: Callable[[], Credentials] = load_credentials,
-                 client_factory: Callable[[Credentials], object] = _real_client,
+                 client_factory: Callable[[Credentials], object] | None = None,
                  peer_factory: Callable[[AllowedChannel], object] = _real_peer,
                  first_run_limit: int = 20):
         chans = load_allowlist() if allowlist is None else list(allowlist)
@@ -126,7 +129,7 @@ class ReadOnlyTelegramReader:
             raise AllowlistError("No pinned channels on the allowlist. Add some with "
                                  "python -m mit.telegram.login allow <username> and then pin.")
         self._creds_loader = creds_loader
-        self._client_factory = client_factory
+        self._client_factory = client_factory or (lambda creds: _real_client(creds, self.channels))
         self._peer_factory = peer_factory
         self._first = first_run_limit
         self._last_id: dict[int, int] = {}

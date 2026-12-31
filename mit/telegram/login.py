@@ -28,10 +28,14 @@ logging.getLogger("telethon").setLevel(logging.WARNING)
 USERNAME = re.compile(r"^[A-Za-z][A-Za-z0-9_]{3,31}$")
 
 
-def _client(api_id: int, api_hash: str, session: str = ""):
+def _client(api_id: int, api_hash: str, session: str = "", lookup: list[str] | None = None):
+    """Without `lookup`: sign-in steps only. With it: only looks up those usernames. Neither can read messages."""
     from telethon.sessions import StringSession
-    from .guard import LOGIN_REQUESTS, guarded_client_class
-    cls = guarded_client_class(LOGIN_REQUESTS)            # sign-in and channel lookup only, see guard.py
+    from .guard import LOGIN_REQUESTS, PIN_REQUESTS, guarded_client_class
+    if lookup is None:
+        cls = guarded_client_class(LOGIN_REQUESTS)
+    else:
+        cls = guarded_client_class(PIN_REQUESTS, usernames=lookup)
     return cls(StringSession(session), api_id, api_hash, receive_updates=False, catch_up=False)
 
 
@@ -71,7 +75,7 @@ async def _pin():
         print("Nothing to pin.")
         return
     creds = st.load_credentials()
-    client = _client(creds.api_id, creds.api_hash, creds.session)
+    client = _client(creds.api_id, creds.api_hash, creds.session, lookup=[c.username for c in todo])
     del creds
     await client.connect()
     try:

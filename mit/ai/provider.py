@@ -9,7 +9,22 @@ from __future__ import annotations
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+
+
+def is_local_url(url: str) -> bool:
+    """True only for http://127.0.0.1 or http://localhost (any port), compared as a whole host name."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        u.port                                           # raises if the port is not a number
+        return u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost") and "@" not in u.netloc
+    except (ValueError, AttributeError):
+        return False
+
+
+# Talk to Ollama directly: a system or environment proxy must never see the prompts.
+_direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 class Provider:
@@ -33,7 +48,7 @@ class OllamaProvider(Provider):
     name = "ollama"
 
     def __init__(self, url: str = "http://127.0.0.1:11434", model: str = "qwen2.5:7b", timeout: int = 180):
-        if not (url.startswith("http://127.0.0.1") or url.startswith("http://localhost")):
+        if not is_local_url(url):
             raise ValueError("Ollama must run on this computer (127.0.0.1 or localhost)")
         self.url, self.model, self.timeout = url.rstrip("/"), model, timeout
         self._checked, self._ok, self._detail = 0.0, False, ""
@@ -43,7 +58,7 @@ class OllamaProvider(Provider):
             return
         self._checked = time.time()
         try:
-            with urllib.request.urlopen(self.url + "/api/tags", timeout=3) as r:
+            with _direct.open(self.url + "/api/tags", timeout=3) as r:
                 tags = json.load(r)
             names = {m.get("name", "") for m in tags.get("models", [])}
             self._ok = self.model in names or f"{self.model}:latest" in names
@@ -65,7 +80,7 @@ class OllamaProvider(Provider):
                            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
         req = urllib.request.Request(self.url + "/api/chat", data=body.encode(), method="POST",
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+        with _direct.open(req, timeout=self.timeout) as r:
             out = json.load(r)
         text = out.get("message", {}).get("content", "")
         return json.loads(text)

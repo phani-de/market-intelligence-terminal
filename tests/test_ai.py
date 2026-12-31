@@ -90,4 +90,9 @@ def test_assistant_searches_stored_items(con):
 def test_ollama_must_be_local():
     with pytest.raises(ValueError):
         OllamaProvider("http://example.com:11434")
+    for bad in ("http://127.0.0.1.evil.example:11434", "http://localhost.evil.example", "http://127.0.0.1@evil.example",
+                "http://localhost:x@evil.example/", "https://example.com", "ftp://127.0.0.1", "http://", ""):
+        with pytest.raises(ValueError):
+            OllamaProvider(bad)
+    assert OllamaProvider("http://localhost:11434").url == "http://localhost:11434"
     assert OllamaProvider("http://127.0.0.1:9").available() is False      # nothing listening: off, no crash

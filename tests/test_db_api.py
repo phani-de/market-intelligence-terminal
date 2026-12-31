@@ -24,7 +24,7 @@ def client(tmp_path, monkeypatch):
     con = db.open_db(s.mock_db_path)
     term = Terminal(s, "mock", con, NoProvider())
     term.cycle()
-    return TestClient(create_app(term)), term
+    return TestClient(create_app(term), base_url="http://127.0.0.1:8050"), term
 
 
 def test_status_says_mock_and_account_not_connected(client):
@@ -71,6 +71,33 @@ def test_settings_cannot_touch_telegram_account(client):
     assert c.post(f"/api/sources/{acct}", json={"authorized": True}).status_code == 400
     pub = term.con.execute("SELECT id FROM sources WHERE kind='telegram_public' LIMIT 1").fetchone()[0]
     assert c.post(f"/api/sources/{pub}", json={"authorized": True}).status_code == 200
+
+
+def test_other_host_names_are_refused(client):
+    c, _ = client
+    for host in ("evil.example", "evil.example:8050", "127.0.0.1.evil.example", "192.168.1.5:8050"):
+        for path in ("/", "/api/holdings", "/static/app.js"):
+            assert c.get(path, headers={"Host": host}).status_code == 400
+    assert c.get("/api/holdings", headers={"Host": "localhost:8050"}).status_code == 200
+
+
+def test_other_websites_cannot_read_or_change_anything(client):
+    c, _ = client
+    for h in ({"Origin": "https://evil.example"}, {"Origin": "null"}, {"Origin": "http://127.0.0.1:3000"},
+              {"Sec-Fetch-Site": "cross-site"}, {"Sec-Fetch-Site": "same-site"}):
+        assert c.post("/api/holdings", json={"symbol": "TCS"}, headers=h).status_code == 403
+        assert c.post("/api/alerts/seen-all", headers=h).status_code == 403
+        assert c.delete("/api/holdings/YESBANK", headers=h).status_code == 403
+        assert c.get("/api/holdings", headers=h).status_code == 403
+    symbols = {x["symbol"] for x in c.get("/api/holdings").json()}
+    assert "TCS" not in symbols and "YESBANK" in symbols
+    own = {"Origin": "http://127.0.0.1:8050", "Sec-Fetch-Site": "same-origin"}
+    assert c.post("/api/holdings", json={"symbol": "TCS"}, headers=own).status_code == 200
+
+
+def test_dashboard_cannot_be_framed(client):
+    c, _ = client
+    assert c.get("/").headers["x-frame-options"] == "DENY"
 
 
 def test_dashboard_page_served(client):
