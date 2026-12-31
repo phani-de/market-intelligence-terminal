@@ -14,6 +14,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.datastructures import Headers, MutableHeaders
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.responses import JSONResponse
 
 from . import db as dbm
 from . import pipeline
@@ -21,6 +24,37 @@ from .ai import agents, assistant
 
 WEB = Path(__file__).resolve().parent / "web"
 SYMBOL = re.compile(r"^[A-Z0-9&\-]{1,20}$")
+
+
+LOCAL_HOSTS = ["127.0.0.1", "localhost"]
+
+
+class SameSiteOnly:
+    """Refuse API calls and changes that come from any web page other than this dashboard.
+
+    Browsers label requests with Origin and Sec-Fetch-Site; a page can't fake them. Programs that
+    aren't browsers send neither and are not covered (they already run as the owner's Windows user).
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        h = Headers(scope=scope)
+        if scope["path"].startswith("/api") or scope["method"] not in ("GET", "HEAD"):
+            origin, site = h.get("origin"), h.get("sec-fetch-site")
+            if (origin is not None and origin != f"http://{h.get('host', '')}") or site not in (None, "same-origin", "none"):
+                return await JSONResponse({"detail": "Requests from other sites are refused"}, 403)(scope, receive, send)
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                out = MutableHeaders(scope=message)
+                out["X-Frame-Options"] = "DENY"              # no other page can frame the dashboard
+                out["X-Content-Type-Options"] = "nosniff"
+            await send(message)
+        await self.app(scope, receive, send_with_headers)
 
 
 class HoldingIn(BaseModel):
@@ -55,6 +89,8 @@ def _sym(s: str) -> str:
 
 def create_app(term) -> FastAPI:
     app = FastAPI(title="Market Intelligence Terminal", docs_url=None, redoc_url=None)
+    app.add_middleware(SameSiteOnly)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=LOCAL_HOSTS, www_redirect=False)     # stops DNS rebinding
     con = term.con
 
     def rows(sql, args=()):

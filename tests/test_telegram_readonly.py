@@ -81,6 +81,14 @@ def test_telethon_imported_only_in_the_telegram_modules():
     assert not bad, f"telethon imported outside the adapter/login: {bad}"
 
 
+def test_telethon_internals_are_only_touched_by_the_guard():
+    """Code outside guard.py may not reach under the guarded client or load Telethon indirectly."""
+    inside = ["_sender", "_send_queue", "_call", "MTProtoSender", "RequestState", "import_module", "__import__"]
+    bad = [f"{p.relative_to(ROOT)}: {t}" for p in PKG.rglob("*.py") if p != TG / "guard.py"
+           for t in inside if re.search(r"\b" + t + r"\b", _code_only(p))]
+    assert not bad, bad
+
+
 def test_runtime_adapter_has_no_auth_or_lookup_calls():
     code = _code_only(TG / "readonly.py")
     found = [t for t in AUTH_ONLY_IN_LOGIN if t in code]
