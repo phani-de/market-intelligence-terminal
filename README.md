@@ -115,7 +115,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-57 tests: Telegram safety (blocked requests built with the real Telethon
+58 tests: Telegram safety (blocked requests built with the real Telethon
 library, allowlist, fail-closed drops, no secrets in logs, .gitignore), the
 pipeline and P1-P4 rules, the AI guardrails with a fake model, migrations, the
 API, and the rule scorer against hand-labelled sets from 30-31 Dec.
