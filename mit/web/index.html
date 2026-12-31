@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Intelligence Terminal</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div id="mockBanner" class="mock-banner" hidden>MOCK DATA · saved filings and replayed channel posts from 30–31 Dec 2026 · not live</div>
+<header class="topbar">
+  <div class="brand"><span class="logo">◆</span><span>Market Intelligence <b>Terminal</b></span></div>
+  <div class="search"><input id="globalSearch" placeholder="Search news or jump to a symbol, e.g. RELIANCE" autocomplete="off"><div id="searchSuggest" class="suggest" hidden></div></div>
+  <div class="status" id="statusBar"></div>
+  <div class="clock" id="clock"></div>
+</header>
+<div class="shell">
+  <nav class="sidenav" id="nav">
+    <a href="#live" data-view="live"><i>▤</i>Live Market News</a>
+    <a href="#breaking" data-view="breaking"><i>⚡</i>Breaking Alerts <span class="badge" id="alertCount"></span></a>
+    <a href="#holdings" data-view="holdings"><i>◎</i>My Holdings</a>
+    <a href="#watchlist" data-view="watchlist"><i>☆</i>My Watchlists</a>
+    <a href="#opportunities" data-view="opportunities"><i>◇</i>All-Market Opportunities</a>
+    <a href="#assistant" data-view="assistant"><i>?</i>AI Research Assistant</a>
+    <a href="#company" data-view="company"><i>▣</i>Company Intelligence</a>
+    <a href="#market" data-view="market"><i>▲</i>Market Overview</a>
+    <a href="#history" data-view="history"><i>☰</i>Alert History</a>
+    <a href="#settings" data-view="settings"><i>⚙</i>Settings &amp; Integrations</a>
+    <div class="nav-foot" id="navFoot"></div>
+  </nav>
+  <main id="view" class="view"></main>
+</div>
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head"><span id="drawerTitle">Story</span><button class="icon" id="drawerClose" title="Close">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
