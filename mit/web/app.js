@@ -350,7 +350,7 @@ async function render() {
   try { await views[state.view](el, arg ? decodeURIComponent(arg) : ""); el.scrollTop = scroll; }
   catch (e) { el.innerHTML = `<div class="empty">Couldn't load this view: ${esc(e.message)}</div>`; }
 }
-window.addEventListener("hashchange", () => { $("#view").scrollTop = 0; render(); });
+window.addEventListener("hashchange", () => { $("#drawer").hidden = true; $("#view").scrollTop = 0; render(); });
 
 async function checkNewAlerts() {
   const alerts = await api("/api/alerts?unseen=1&limit=50");

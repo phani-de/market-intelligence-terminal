@@ -7,6 +7,7 @@
   --mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important} /* a component's own display rule must never show a hidden element */
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.45 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 button{font:inherit;color:inherit}
@@ -15,12 +16,12 @@ button{font:inherit;color:inherit}
 .topbar{display:flex;align-items:center;gap:18px;height:52px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a0e14}
 .brand{display:flex;gap:9px;align-items:center;font-size:14px;white-space:nowrap;color:#c8d3de}
 .brand b{color:#fff;font-weight:600}.logo{color:var(--accent);font-size:16px}
-.search{position:relative;flex:1;max-width:520px}
+.search{position:relative;flex:1 1 320px;max-width:520px;min-width:200px}
 .search input{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:8px 12px;font:13px var(--sans);outline:none}
 .search input:focus{border-color:var(--accent)}
 .suggest{position:absolute;top:38px;left:0;right:0;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;z-index:30;overflow:hidden}
 .suggest div{padding:7px 12px;cursor:pointer;display:flex;justify-content:space-between}.suggest div:hover{background:#1a2431}
-.status{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.status{display:flex;gap:6px;flex-wrap:nowrap;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:20px;padding:3px 9px;font-size:11.5px;color:var(--muted);white-space:nowrap;cursor:default}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--dim)} .ok .dot{background:var(--pos)} .bad .dot{background:var(--neg)} .idle .dot{background:var(--warn)}
 .clock{font:12px var(--mono);color:var(--muted);white-space:nowrap}
@@ -99,3 +100,6 @@ select,input.inp{background:var(--panel2);border:1px solid var(--line2);color:va
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#162232;border:1px solid var(--line2);padding:9px 16px;border-radius:8px;z-index:50}
 .muted{color:var(--muted)} .mono{font-family:var(--mono)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1d2733;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+
+/* hidden elements stay hidden even where a component sets display (also covered by [hidden] at the top) */
+.drawer[hidden],.suggest[hidden],.toast[hidden],.mock-banner[hidden]{display:none}

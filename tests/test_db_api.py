@@ -87,3 +87,12 @@ def test_port_check_detects_a_busy_port():
         busy = s.getsockname()[1]
         assert port_in_use(busy)
     assert not port_in_use(busy)
+
+
+def test_story_drawer_starts_hidden():
+    """Regression: .drawer{display:flex} overrode the hidden attribute, so an empty drawer showed on load."""
+    from pathlib import Path
+    web = Path(__file__).resolve().parent.parent / "mit" / "web"
+    assert '<aside id="drawer" class="drawer" hidden>' in (web / "index.html").read_text(encoding="utf-8")
+    css = (web / "styles.css").read_text(encoding="utf-8")
+    assert "[hidden]{display:none !important}" in css and ".drawer[hidden]" in css
