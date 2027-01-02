@@ -2,7 +2,8 @@
 
 This is the ONLY module that talks to Telegram with the user's account while
 the app runs. It can do exactly one thing: read new messages from channels on
-the local allowlist that were pinned to a channel id. There is no code here to
+the local allowlist that were pinned to a channel id, and the images and PDFs
+attached to them (ChannelFileReader, approved by the owner on 1 Jan 2027). There is no code here to
 send, forward, edit, delete, pin, react, join, leave, change the profile, read
 contacts or list chats, and tests/test_telegram_readonly.py fails if any such
 call appears in the package.
@@ -21,7 +22,8 @@ Layered safeguards (see SECURITY.md):
   6. No login here: if the session isn't authorised, it stops. It never asks
      for a phone number or code.
   7. Downstream code only gets TgMessage (channel id, username, message id,
-     time, text, link): never the client, session or credentials.
+     time, text, link), TgFile (the same plus kind, file name and size) and a
+     file's bytes: never the client, session or credentials.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Iterable
 
+from .guard import describe_file
 from .secure_store import AllowedChannel, Credentials, load_allowlist, load_credentials
 
 log = logging.getLogger("mit.telegram")
@@ -57,6 +60,20 @@ class TgMessage:
     message_id: int
     time_utc: datetime
     text: str
+    link: str
+
+
+@dataclass(frozen=True)
+class TgFile:
+    """An image or PDF seen in an allowlisted post. A description only: nothing is downloaded yet."""
+    channel_id: int
+    channel_username: str
+    message_id: int
+    time_utc: datetime
+    kind: str                   # pdf | image
+    name: str
+    size: int
+    caption: str
     link: str
 
 
@@ -92,11 +109,32 @@ class _ReadOnlyClient:
         return object.__getattribute__(self, "_c").iter_messages(peer, limit=limit, min_id=min_id)
 
 
-def _real_client(creds: Credentials, channels: Iterable[AllowedChannel] = ()):
+class _FileClient(_ReadOnlyClient):
+    """Adds one call: the image or PDF of a single post in a pinned channel."""
+    __slots__ = ()
+
+    def __getattribute__(self, name):
+        if name == "post_file":
+            return object.__getattribute__(self, name)
+        return super().__getattribute__(name)
+
+    async def post_file(self, peer, channel_id: int, message_id: int) -> bytes | None:
+        if not any(peer is p for p in object.__getattribute__(self, "_peers")):
+            raise PermissionError("post_file called with a peer that is not on the pinned allowlist")
+        if not isinstance(message_id, int) or message_id <= 0:
+            raise PermissionError("post_file arguments out of range")
+        raw = object.__getattribute__(self, "_c")
+        async for msg in raw.iter_messages(peer, limit=1, offset_id=message_id + 1):       # a fresh look at that one post
+            if getattr(msg, "id", None) != message_id or _message_channel_id(msg) != channel_id:
+                return None                                                                 # deleted, or not ours
+        return await raw.read_post_file(channel_id, message_id)
+
+
+def _real_client(creds: Credentials, channels: Iterable[AllowedChannel] = (), files: bool = False):
     from telethon.sessions import StringSession
-    from .guard import READER_REQUESTS, guarded_client_class
+    from .guard import FILE_REQUESTS, READER_REQUESTS, guarded_client_class
     pinned = [(c.id, c.access_hash) for c in channels if c.pinned]
-    cls = guarded_client_class(READER_REQUESTS, channels=pinned)      # no channels: nothing can be read
+    cls = guarded_client_class(FILE_REQUESTS if files else READER_REQUESTS, channels=pinned)      # no channels: nothing can be read
     return cls(StringSession(creds.session), creds.api_id, creds.api_hash,
                receive_updates=False, catch_up=False)
 
@@ -134,6 +172,7 @@ class ReadOnlyTelegramReader:
         self._first = first_run_limit
         self._last_id: dict[int, int] = {}
         self.health: dict[str, dict] = {}
+        self.files: list[TgFile] = []                    # images and PDFs seen in the latest fetch
 
     def fetch_new(self) -> list[TgMessage]:
         return asyncio.run(self._fetch())
@@ -144,6 +183,7 @@ class ReadOnlyTelegramReader:
         client = _ReadOnlyClient(self._client_factory(creds), peers.values())
         del creds
         out: list[TgMessage] = []
+        self.files = []
         await client.connect()
         try:
             if not await client.is_user_authorized():
@@ -165,10 +205,14 @@ class ReadOnlyTelegramReader:
                             continue
                         self._last_id[ch.id] = max(self._last_id.get(ch.id, 0), mid)
                         text = sanitise(getattr(msg, "message", ""))
-                        if not text:
-                            continue
                         if date.tzinfo is None:
                             date = date.replace(tzinfo=timezone.utc)
+                        f = describe_file(msg)
+                        if f:
+                            self.files.append(TgFile(ch.id, ch.username, mid, date, f["kind"], sanitise(f["name"])[:200],
+                                                     f["size"], text, f"https://t.me/{ch.username}/{mid}"))
+                        if not text:
+                            continue
                         out.append(TgMessage(ch.id, ch.username, mid, date, text, f"https://t.me/{ch.username}/{mid}"))
                         got += 1
                     if dropped:
@@ -182,3 +226,39 @@ class ReadOnlyTelegramReader:
         finally:
             await client.disconnect()
         return out
+
+
+class ChannelFileReader:
+    """Downloads the image or PDF of posts in pinned channels, one short connection per call."""
+    TIMEOUT = 180
+
+    def __init__(self, allowlist: list[AllowedChannel] | None = None,
+                 creds_loader: Callable[[], Credentials] = load_credentials,
+                 client_factory: Callable[[Credentials], object] | None = None,
+                 peer_factory: Callable[[AllowedChannel], object] = _real_peer):
+        self.channels = {c.username: c for c in (load_allowlist() if allowlist is None else allowlist) if c.pinned}
+        if not self.channels:
+            raise AllowlistError("No pinned channels on the allowlist.")
+        self._creds_loader = creds_loader
+        self._client_factory = client_factory or (lambda creds: _real_client(creds, self.channels.values(), files=True))
+        self._peer_factory = peer_factory
+
+    def fetch(self, username: str, message_id: int) -> bytes | None:
+        ch = self.channels.get(username)
+        if ch is None:
+            raise PermissionError("that channel is not on the pinned allowlist")
+        return asyncio.run(asyncio.wait_for(self._fetch(ch, message_id), self.TIMEOUT))
+
+    async def _fetch(self, ch: AllowedChannel, message_id: int) -> bytes | None:
+        creds = self._creds_loader()
+        peer = self._peer_factory(ch)
+        client = _FileClient(self._client_factory(creds), [peer])
+        del creds
+        await client.connect()
+        try:
+            if not await client.is_user_authorized():
+                raise NotLoggedIn("Telegram session is not authorised. Log in again with "
+                                  "python -m mit.telegram.login setup")
+            return await client.post_file(peer, ch.id, message_id)
+        finally:
+            await client.disconnect()

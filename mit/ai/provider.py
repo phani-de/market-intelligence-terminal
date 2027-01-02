@@ -76,7 +76,7 @@ class OllamaProvider(Provider):
 
     def complete_json(self, system: str, user: str) -> dict:
         body = json.dumps({"model": self.model, "stream": False, "format": "json",
-                           "options": {"temperature": 0.1},
+                           "options": {"temperature": 0.1, "num_ctx": 4096},
                            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
         req = urllib.request.Request(self.url + "/api/chat", data=body.encode(), method="POST",
                                      headers={"Content-Type": "application/json"})

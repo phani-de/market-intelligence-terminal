@@ -18,6 +18,8 @@ data/
 *.dpapi
 telegram_credentials*
 telegram_allowlist*
+kite_app*
+kite_session*
 .env
 .env.*
 

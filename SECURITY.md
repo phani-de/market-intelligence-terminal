@@ -4,11 +4,11 @@ The app will use a separate Telegram account that the owner creates only for
 this project, never the owner's personal account. It is still highly
 confidential. The app is authorised to do exactly one thing with it:
 
-**Read messages from the specific Telegram channels the owner explicitly approves.**
+**Read messages from the specific Telegram channels the owner explicitly approves, including the images and PDFs attached to them.**
 
-> Status (1 Jan 2027): no account is connected. The security issues found in the
-> 1 Jan 2027 review are fixed in code and tested offline with mock data. Do not
-> log in until the owner has reviewed the result and completed the checklist below.
+> Status (1 Jan 2027): the owner connected the separate account and pinned three channels;
+> reading their text works. The owner then approved downloading images and PDFs from
+> pinned channels. That part is tested offline only until its first live use.
 
 Nothing else. Any feature that would need more Telegram permissions or any
 other account interaction must stop and get the owner's explicit approval
@@ -34,10 +34,13 @@ first, and must not be added to this codebase without it.
 | Control | Where | How |
 |---|---|---|
 | Request allowlist inside the client | `mit/telegram/guard.py` | The Telethon client is replaced by a subclass that refuses every request except: `GetHistoryRequest`, only for a pinned channel (channel id and access hash must both match, at most 100 messages); `GetStateRequest` (logged-in check); and `GetConfigRequest`. Private chats, groups, saved messages and unpinned channels are refused here, not only in the wrapper. With no pinned channels, nothing can be read. |
-| Last check before encryption | `mit/telegram/guard.py` | Telethon puts every message for an established session in one outgoing queue. That queue is replaced by one that decodes the actual bytes and applies the same rules when a message enters and again right before it is encrypted. Code that skips the wrapper or the client's own check, wraps one request inside another, imitates a class name or changes a request after it was checked is still refused. Extra connections to other data centres are refused. |
+| Images and PDFs (approved 1 Jan 2027) | `mit/telegram/guard.py`, `ChannelFileReader` in `readonly.py` | A separate client, used only for files. It may send `GetFileRequest` only for a JPEG, PNG or PDF attached to a post it has just read from a pinned channel (file id, access hash and reference must all match; 10 MB for images, 25 MB for PDFs). The guard itself builds that list from Telegram's answer. Videos, programs, archives and files from any other chat are refused. The client that reads news still can't download anything. |
+| Second connection for files | `_file_sender` in `mit/telegram/guard.py` | Telegram keeps many files in other data centres. The files client may export its login to such a data centre only if an allowed file is there. The new connection has its own guarded queue that passes that one login and `GetFileRequest` for the same files, nothing else. Telethon's own extra connections stay refused. |
+| Downloaded files are only read for text | `mit/reports/` | Checked to be a real PDF or image, stored under their hash in `data/reports` (git-ignored), and parsed in a separate process with a time limit. Nothing in a file is run or followed. Their text is untrusted data, like any message. |
+| Last check before encryption | `mit/telegram/guard.py` | Telethon puts every message for an established session in one outgoing queue. That queue is replaced by one that decodes the actual bytes and applies the same rules when a message enters and again right before it is encrypted. Code that skips the wrapper or the client's own check, wraps one request inside another, imitates a class name or changes a request after it was checked is still refused. |
 | Separate, minimal login clients | `mit/telegram/guard.py`, `mit/telegram/login.py` | `setup` can only send the sign-in steps. `pin` can only look up usernames the owner added. Neither can read messages, contacts or profiles. |
 | No update stream | adapter + login | The client is created with `receive_updates=False`, so Telegram wraps every call in `InvokeWithoutUpdates` and never pushes messages from your private chats or groups to this app. Channels are polled by pinned id instead. Telethon normally fetches the account's profile and pending updates by itself on connect and login; the guarded client switches that off and discards anything pushed anyway. |
-| Minimal, read-only adapter | `mit/telegram/readonly.py` | The only run-time module that talks to Telegram with the account. Its code calls four client methods: `connect`, `is_user_authorized`, `iter_messages`, `disconnect`. No send, forward, edit, delete, pin, react, join/leave, profile, contacts, dialog-listing or event-handler code exists. |
+| Minimal, read-only adapter | `mit/telegram/readonly.py` | The only run-time module that talks to Telegram with the account. Its code calls five client methods: `connect`, `is_user_authorized`, `iter_messages`, `disconnect`, and `post_file` (the image or PDF of one post). No send, forward, edit, delete, pin, react, join/leave, profile, contacts, dialog-listing or event-handler code exists. |
 | Guarded client | `_ReadOnlyClient` in the adapter | Wraps the Telethon client. Any other attribute raises `PermissionError`. `iter_messages` accepts only the pinned allowlisted peers, with `limit` 1–100 and a `min_id`, and no other options. The raw client can't be read off the wrapper by name. |
 | Explicit allowlist, pinned to ids | `telegram_allowlist.json` in the local folder | The owner adds usernames, then `pin` shows each channel's title and asks for confirmation. Only broadcast channels are accepted (not groups or users). The channel id and access hash are pinned; at run time no username is looked up, so a renamed or taken-over username can't redirect reads. |
 | No discovery | adapter + tests | No `get_dialogs`/`iter_dialogs`, no scanning of chats. Tests fail if these appear anywhere in the package. |
@@ -45,8 +48,8 @@ first, and must not be added to this codebase without it.
 | Login done only by the owner, on their PC | `mit/telegram/login.py` | Run by hand. Uses Telegram's code login; never creates an account (an unknown number stops). Phone, code, 2FA password and api_hash are typed with hidden input and never printed or logged. |
 | Secrets kept local and protected | `mit/telegram/secure_store.py` | Stored in `%LOCALAPPDATA%\market-intelligence-terminal` (Windows) or `~/.config/market-intelligence-terminal`, never in the repo (the code refuses a folder inside it). On Windows the credentials file is encrypted with DPAPI, tied to the Windows user. On macOS/Linux it is mode 0600 (owner-only, not encrypted). `Credentials` hides its values in any printout. |
 | Nothing uploaded | `.gitignore` + tests | `*.session`, `*.dpapi`, `telegram_credentials*`, `telegram_allowlist*` and `.env` are ignored; a test checks this. Session data is never sent to any service. |
-| Downstream code gets sanitised data only | `TgMessage` → `mit/telegram/mock.py:to_items` | The classifier, dashboard and AI agents receive only channel id, username, message id, time, text and link. Control and bidi characters are stripped and text is capped at 4,000 characters. They never get the client, session or credentials. |
-| Automated checks | `tests/test_telegram_readonly.py`, `tests/test_telegram_guard.py` | Every request type in the installed Telethon is checked against the allowlists. Other tests cover private chats, groups, disguised and wrapped requests, wrapper bypasses, requests changed after checking, and the full connect, read, sign-in and pin flows offline. Static checks fail if a forbidden Telethon method appears in the package, if Telethon is imported outside the adapter, the guard and the login tool, if other code touches Telethon's internals, or if a secret variable is passed to `print`/logging. `tests/conftest.py` makes any real connection an error and hides the real Telegram folder from tests. If Telethon is missing the tests fail instead of being skipped. Install `requirements-dev.txt` and run `python -m pytest` before and after every change to the Telegram code. |
+| Downstream code gets sanitised data only | `TgMessage` → `mit/telegram/mock.py:to_items` | The classifier, dashboard and AI agents receive only channel id, username, message id, time, text and link, plus a file's name, size and bytes. Control and bidi characters are stripped and text is capped at 4,000 characters. They never get the client, session or credentials. |
+| Automated checks | `tests/test_telegram_readonly.py`, `tests/test_telegram_guard.py`, `tests/test_telegram_files.py` | Every request type in the installed Telethon is checked against the allowlists. Other tests cover private chats, groups, disguised and wrapped requests, wrapper bypasses, requests changed after checking, and the full connect, read, sign-in and pin flows offline. Static checks fail if a forbidden Telethon method appears in the package, if Telethon is imported outside the adapter, the guard and the login tool, if other code touches Telethon's internals, or if a secret variable is passed to `print`/logging. `tests/conftest.py` makes any real connection an error and hides the real Telegram folder from tests. If Telethon is missing the tests fail instead of being skipped. Install `requirements-dev.txt` and run `python -m pytest` before and after every change to the Telegram code. |
 | Local dashboard API | `mit/api.py` | Listens on 127.0.0.1 only. Refuses any Host other than `127.0.0.1` or `localhost` (stops DNS rebinding), refuses API calls and changes coming from other websites, and can't be shown inside another page. |
 | AI stays on this computer | `mit/ai/provider.py` | The Ollama address must be exactly `127.0.0.1` or `localhost`, and prompts never go through a proxy. |
 | No weakening of system security | whole repo | The app never changes Windows security settings and never disables or bypasses TLS verification. |
@@ -129,3 +132,29 @@ affects only this separate account.
 - [ ] `python -m mit.telegram.login show` lists only channels you approve, each pinned.
 - [ ] `git status` shows nothing from `%LOCALAPPDATA%\market-intelligence-terminal`.
 - [ ] After connecting, Telegram > Settings > Devices shows exactly one new session.
+
+# Security policy: Zerodha Kite
+
+Approved by the owner on 1 Jan 2027: read **prices, price history and holdings**. Nothing else.
+Orders, GTTs, alerts, funds, positions, mutual funds and account settings are never to be added.
+
+> Status (1 Jan 2027): built and tested with made-up data only. Never used with a real key.
+
+| Control | Where | How |
+|---|---|---|
+| Only reading leaves the computer | `mit/kite/guard.py` | The one connection to `api.kite.trade` checks the exact bytes just before encryption. It passes `GET` for holdings, quotes (NSE, and BSE since 2 Jan 2027, approved by the owner) and candles. Any other address, method, header or request body is refused. |
+| Separate login connection | `mit/kite/guard.py` | Can send only the last login step (`POST /session/token`), and nothing else. |
+| Login by the owner only | `mit/kite/connect.py` | Password and OTP are typed on Zerodha's own page. The tool listens on 127.0.0.1 for one answer, which must carry a random code made for that login. |
+| Key and session protected | `mit/kite/store.py` | Same folder outside the repository and same Windows encryption as the Telegram credentials. The dashboard opens only the daily session, never the API secret. |
+| Short sessions | Zerodha | Every session ends at 6 AM the next day. The app then stops asking until the owner logs in again. |
+| No key or order route in the dashboard | `mit/api.py` | No page or API address can log in, show a key or reach Kite directly. |
+| Automated checks | `tests/test_kite.py` | Every other Kite address and method, near misses, changed headers, raw bytes, proxies and other hosts are refused offline. |
+
+Known limitations:
+
+- **Zerodha offers no read-only key.** The session itself could place orders. The app's guard stops its own code, but not a hostile
+  program running as your Windows user.
+- Zerodha rejects API orders from an unregistered internet address, so leave the static IP setting empty. A reply on Zerodha's
+  developer forum says GTTs do not need one, so do not rely on this alone.
+- Zerodha sees which symbols the app asks about, including watchlist stocks.
+- To cut access: log out of all sessions in Kite, delete the app at developers.kite.trade, then run `python -m mit.kite.connect forget`.

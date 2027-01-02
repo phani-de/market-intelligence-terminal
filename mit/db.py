@@ -1,8 +1,8 @@
 """SQLite access and numbered migrations (mit/migrations/NNN_name.sql)."""
 from __future__ import annotations
 
+import contextlib
 import re
-import shutil
 import sqlite3
 import threading
 from datetime import datetime
@@ -27,7 +27,9 @@ def migrate(con: sqlite3.Connection, path: Path | str | None = None) -> list[str
     todo = sorted(p for p in MIGRATIONS.glob("*.sql") if re.match(r"\d{3}_", p.name) and p.name not in done)
     if todo and done and path and Path(path).exists():
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        shutil.copy2(path, Path(path).with_name(Path(path).stem + f".backup-{stamp}.db"))
+        # a plain file copy would miss recent rows, which live in the -wal file
+        with contextlib.closing(sqlite3.connect(str(Path(path).with_name(Path(path).stem + f".backup-{stamp}.db")))) as b:
+            con.backup(b)
     applied = []
     for p in todo:
         with _lock:
