@@ -11,16 +11,19 @@
 <header class="topbar">
   <div class="brand"><span class="logo">◆</span><span>Market Intelligence <b>Terminal</b></span></div>
   <div class="search"><input id="globalSearch" placeholder="Search news or jump to a symbol, e.g. RELIANCE" autocomplete="off"><div id="searchSuggest" class="suggest" hidden></div></div>
+  <button class="btn add-main" id="addStockBtn">+ Add stock</button>
   <div class="status" id="statusBar"></div>
   <div class="clock" id="clock"></div>
 </header>
 <div class="shell">
   <nav class="sidenav" id="nav">
+    <a href="#today" data-view="today"><i>◉</i>Today</a>
     <a href="#live" data-view="live"><i>▤</i>Live Market News</a>
     <a href="#breaking" data-view="breaking"><i>⚡</i>Breaking Alerts <span class="badge" id="alertCount"></span></a>
-    <a href="#holdings" data-view="holdings"><i>◎</i>My Holdings</a>
-    <a href="#watchlist" data-view="watchlist"><i>☆</i>My Watchlists</a>
+    <a href="#stocks/holdings" data-view="stocks"><i>◎</i>My Stocks</a>
     <a href="#opportunities" data-view="opportunities"><i>◇</i>All-Market Opportunities</a>
+    <a href="#reports" data-view="reports"><i>▧</i>Research Reports</a>
+    <a href="#screeners" data-view="screeners"><i>▽</i>Screeners</a>
     <a href="#assistant" data-view="assistant"><i>?</i>AI Research Assistant</a>
     <a href="#company" data-view="company"><i>▣</i>Company Intelligence</a>
     <a href="#market" data-view="market"><i>▲</i>Market Overview</a>
@@ -34,7 +37,40 @@
   <div class="drawer-head"><span id="drawerTitle">Story</span><button class="icon" id="drawerClose" title="Close">✕</button></div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
+<dialog id="addDlg" class="dlg" aria-labelledby="addTitle">
+  <div class="dlg-head"><span id="addTitle">Add a stock</span><button class="icon" id="addClose" title="Close" aria-label="Close">✕</button></div>
+  <div class="dlg-body">
+    <label class="lbl" for="addSearch">Company name or NSE symbol</label>
+    <input class="inp wide" id="addSearch" placeholder="e.g. Infosys or INFY" autocomplete="off">
+    <div id="addResults" class="results"></div>
+    <form id="addForm" hidden>
+      <div class="picked"><span><b class="mono" id="addSym"></b> <span class="muted" id="addName"></span></span><button type="button" class="btn ghost" id="addChange">Change</button></div>
+      <div class="seg" role="group" aria-label="Where to add it"><button type="button" data-dest="holding">I own it (Holding)</button><button type="button" data-dest="watchlist">I'm watching it (Watchlist)</button></div>
+      <div id="destHolding">
+        <label class="lbl" for="addBroker">Broker, if it is not Zerodha</label><input class="inp wide" id="addBroker" list="brokerNames" maxlength="40" placeholder="e.g. Groww" autocomplete="off">
+        <p class="muted small" id="brokerHint"></p>
+        <div class="two"><div><label class="lbl" for="addQty">Quantity (optional)</label><input class="inp wide" id="addQty" type="number" step="any" min="0"></div>
+        <div><label class="lbl" for="addAvg">Average price ₹ (optional)</label><input class="inp wide" id="addAvg" type="number" step="any" min="0"></div></div>
+        <label class="lbl" for="addNote">Note (optional)</label><input class="inp wide" id="addNote" maxlength="300">
+      </div>
+      <div id="destWatchlist">
+        <label class="lbl" for="addList">Watchlist</label><select class="wide" id="addList"></select>
+        <div id="newListRow"><label class="lbl" for="addNewList">Name of the new watchlist</label><input class="inp wide" id="addNewList" maxlength="60"></div>
+      </div>
+      <p class="err" id="addErr" role="alert"></p>
+      <button class="btn wide" id="addSave">Add</button>
+    </form>
+  </div>
+</dialog>
+<datalist id="brokerNames"><option>Groww</option><option>Upstox</option><option>Angel One</option><option>Dhan</option><option>ICICI Direct</option><option>HDFC Securities</option><option>Kotak Securities</option><option>SBI Securities</option><option>Motilal Oswal</option><option>5paisa</option></datalist>
+<dialog id="manyDlg" class="dlg big" aria-labelledby="manyTitle">
+  <div class="dlg-head"><span id="manyTitle">Add many stocks</span><button class="icon" id="manyClose" title="Close" aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="manyBody"></div>
+</dialog>
 <div id="toast" class="toast" hidden></div>
+<script src="/static/screeners.js"></script>
+<script src="/static/reports.js"></script>
+<script src="/static/import.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

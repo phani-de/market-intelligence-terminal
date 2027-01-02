@@ -100,7 +100,8 @@ def test_adapter_calls_only_the_allowed_client_methods():
     called = {n.func.attr for n in ast.walk(tree)
               if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
               and isinstance(n.func.value, ast.Name) and n.func.value.id == "client"}
-    assert called <= {"connect", "disconnect", "is_user_authorized", "iter_messages"}, called
+    # post_file: one image or PDF of a pinned channel's post, approved by the owner on 1 Jan 2027
+    assert called <= {"connect", "disconnect", "is_user_authorized", "iter_messages", "post_file"}, called
 
 
 def test_no_secrets_printed_or_logged():

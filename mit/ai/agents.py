@@ -27,7 +27,7 @@ from ..models import IST
 from .provider import Provider
 
 PROMPT_VERSION = "2027-01-01.v1"
-NO_PRICE = "No observed market reaction: no authorised price data source is connected."
+NO_PRICE = "No observed market reaction is measured for news stories. Prices on My Stocks are not linked to this story."
 
 ROLE_FUND = ("You are a senior fundamental equity research analyst covering Indian listed companies. "
              "Work ONLY from the news text given. Never invent figures, dates or events. If the text does not "

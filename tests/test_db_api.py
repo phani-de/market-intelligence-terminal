@@ -34,6 +34,11 @@ def test_status_says_mock_and_account_not_connected(client):
     assert "mock" in st["telegram_account"]
 
 
+def test_browser_always_checks_for_the_newest_page(client):
+    c, _ = client
+    assert all(c.get(p).headers["cache-control"] == "no-cache" for p in ("/", "/static/app.js"))
+
+
 def test_feed_items_are_flagged_mock(client):
     c, _ = client
     feed = c.get("/api/feed").json()

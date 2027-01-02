@@ -90,7 +90,8 @@ def main(argv=None):
     print(f"\n  Market Intelligence Terminal ({'MOCK DATA' if mode == 'mock' else 'live'}) at {url}\n")
     if not a.no_browser:
         threading.Timer(1.5, lambda: webbrowser.open(url)).start()
-    uvicorn.run(create_app(term), host="127.0.0.1", port=port, log_level="warning")
+    uvicorn.run(create_app(term), host="127.0.0.1", port=port, log_level="warning",
+                timeout_graceful_shutdown=2)         # an open browser tab keeps a live connection: do not wait for it
 
 
 if __name__ == "__main__":

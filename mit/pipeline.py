@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 from datetime import datetime, timedelta
 
 from . import db as dbm
@@ -14,10 +15,16 @@ from .analysis import classifier
 from .analysis.dedupe import jaccard, tokens
 from .analysis.symbols import SymbolMaster
 from .intel import scoring
-from .models import IST
+from .models import IST, Item
 
 log = logging.getLogger("mit.pipeline")
 STORY_WINDOW = timedelta(hours=12)
+
+
+# a post about one of these is its own story, never a follow-up on the company before it
+OWN_TOPIC = re.compile(r"\b(gst|rbi|sebi|nifty|sensex|gdp|cpi|wpi|iip|pmi|inflation|rupee|crude|budget|govt|government|india|us|china|fed)\b", re.I)
+
+OWN_SUBJECT = re.compile(r"[A-Z][\w&.' ]{2,50}(?::|\s[–-])\s")       # "Capital SFB Dec Update: ..." names its own subject
 
 
 def carry_context(items, within_min=3):
@@ -29,6 +36,7 @@ def carry_context(items, within_min=3):
             continue
         prev = by_ch.get(it.source)
         if (not it.symbol and not it.company and prev and prev.symbol and "context_from" not in prev.extra
+                and not OWN_TOPIC.search(it.headline) and not OWN_SUBJECT.match(it.headline)
                 and (it.time_ist - prev.time_ist).total_seconds() <= within_min * 60):
             it.symbol, it.company = prev.symbol, prev.company
             it.extra["context_from"] = prev.uid
@@ -118,7 +126,8 @@ def story_symbols(con, sid: int) -> list[str]:
                                          JOIN news_items n ON n.id = ic.item_id WHERE n.story_id=?""", (sid,))]
 
 
-def score_stories(con, story_ids, now: datetime | None = None, replay: bool = False) -> list[dict]:
+def score_stories(con, story_ids, now: datetime | None = None, replay: bool = False,
+                  quiet: bool = False) -> list[dict]:
     """(Re)score stories; raise an alert when a story first reaches P1-P3, its priority rises,
     or an exchange filing confirms it. Returns the new alerts.
     replay=True (mock mode): each story counts as arriving now, so saved news can raise alerts."""
@@ -162,7 +171,7 @@ def score_stories(con, story_ids, now: datetime | None = None, replay: bool = Fa
                         (sid, pri, imp, sent, rel, best["rule_score"] or 0, relevance, json.dumps(reasons),
                          now.isoformat()))
             reason = None
-            if pri != "P4":
+            if pri != "P4" and not quiet:
                 if prev is None:
                     reason = "new" if fresh else None
                 elif pri < prev["priority"]:
@@ -177,8 +186,43 @@ def score_stories(con, story_ids, now: datetime | None = None, replay: bool = Fa
     return alerts
 
 
-def rescore_all(con, days: int = 3):
+RULES_VERSION = "2027-01-01.3"
+
+
+def reclassify(con, symbols: SymbolMaster, days: int = 3, force: bool = False) -> int:
+    """Apply improved rules to recent Telegram posts already stored. Run once per RULES_VERSION. Raises no alerts."""
+    if not force and dbm.get_setting(con, "rules_version") == RULES_VERSION:
+        return 0
+    since = (datetime.now(IST) - timedelta(days=days)).isoformat()
+    rows = con.execute("SELECT * FROM news_items WHERE source LIKE 'telegram:%' AND published_at >= ? ORDER BY published_at, id",
+                       (since,)).fetchall()
+    items = [Item(source=r["source"], source_id=r["source_id"], time_ist=datetime.fromisoformat(r["published_at"]),
+                  headline=r["headline"], text=r["body"], link=r["link"], category=r["category"]) for r in rows]
+    analyse_items(items, symbols)
+    touched = set()
+    with dbm.lock:
+        for r, it in zip(rows, items):
+            con.execute("INSERT INTO news_fts(news_fts, rowid, headline, body, symbol) VALUES ('delete',?,?,?,?)",
+                        (r["id"], r["headline"], r["body"], r["symbol"]))
+            con.execute("UPDATE news_items SET symbol=?, company=? WHERE id=?", (it.symbol, it.company, r["id"]))
+            con.execute("INSERT INTO news_fts(rowid, headline, body, symbol) VALUES (?,?,?,?)", (r["id"], r["headline"], r["body"], it.symbol))
+            con.execute("DELETE FROM item_companies WHERE item_id=?", (r["id"],))
+            for i, s in enumerate(dict.fromkeys([it.symbol, *it.extra.get("other_symbols", [])])):
+                if s:
+                    con.execute("INSERT INTO item_companies VALUES (?,?,?,?)",
+                                (r["id"], s, "context" if it.extra.get("context_from") else "name match", 0.9 if i == 0 else 0.6))
+            con.execute("INSERT OR REPLACE INTO item_meta VALUES (?,?,?,?,?)",
+                        (r["id"], it.score, it.direction, it.event_type, json.dumps(it.reasons[:8])))
+            con.execute("UPDATE stories SET symbol=?, event_type=? WHERE first_item_id=?", (it.symbol, it.event_type, r["id"]))
+            touched.add(r["story_id"])
+        con.commit()
+    score_stories(con, sorted(t for t in touched if t), quiet=True)
+    dbm.set_setting(con, "rules_version", RULES_VERSION)
+    return len(rows)
+
+
+def rescore_all(con, days: int = 3, quiet: bool = False):
     """After holdings or watchlists change, recompute recent stories' priority (no new alerts for old news)."""
     since = (datetime.now(IST) - timedelta(days=days)).isoformat()
     ids = [r[0] for r in con.execute("SELECT id FROM stories WHERE first_seen >= ?", (since,))]
-    return score_stories(con, ids)
+    return score_stories(con, ids, quiet=quiet)

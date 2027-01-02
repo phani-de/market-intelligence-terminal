@@ -152,19 +152,22 @@ def _all_request_classes():
             if inspect.isclass(c) and issubclass(c, TLRequest) and c is not TLRequest}
 
 
-@pytest.mark.parametrize("allowed", [guard.READER_REQUESTS, guard.LOGIN_REQUESTS, guard.PIN_REQUESTS],
-                         ids=["reader", "sign-in", "pinning"])
+@pytest.mark.parametrize("allowed", [guard.READER_REQUESTS, guard.LOGIN_REQUESTS, guard.PIN_REQUESTS,
+                                     guard.FILE_REQUESTS, guard.FILE_CONNECTION_REQUESTS],
+                         ids=["reader", "sign-in", "pinning", "files", "file connection"])
 def test_every_other_telethon_request_type_is_refused(allowed):
     classes = _all_request_classes()
     assert len(classes) > 500                                      # the scan really found Telethon's API
-    policy = guard.Policy(allowed, PINNED, ["somechannel"])
+    files = guard._Files()
+    files._login = b"a login being handed over"
+    policy = guard.Policy(allowed, PINNED, ["somechannel"], files)
     not_refused_by_type = set()
     for cls in classes:
         try:
             policy.check(object.__new__(cls))
         except guard.BlockedRequest:
             continue
-        except AttributeError:                                     # allowed type, then its missing target was read
+        except (AttributeError, TypeError):                        # allowed type, then its missing target was read
             pass
         not_refused_by_type.add(cls.__name__)
     assert not_refused_by_type == set(allowed)
@@ -174,7 +177,11 @@ def test_request_lists_are_exactly_as_reviewed():
     assert guard.LOGIN_REQUESTS == {"SendCodeRequest", "SignInRequest", "GetPasswordRequest", "CheckPasswordRequest",
                                     "GetStateRequest", "GetConfigRequest"}
     assert guard.PIN_REQUESTS == {"ResolveUsernameRequest", "GetStateRequest", "GetConfigRequest"}
-    assert set(guard._MODULES) == guard.READER_REQUESTS | guard.LOGIN_REQUESTS | guard.PIN_REQUESTS
+    assert set(guard._MODULES) == (guard.READER_REQUESTS | guard.LOGIN_REQUESTS | guard.PIN_REQUESTS
+                                   | guard.FILE_REQUESTS | guard.FILE_CONNECTION_REQUESTS)
+    # approved by the owner on 1 Jan 2027: images and PDFs in pinned channels
+    assert guard.FILE_REQUESTS == guard.READER_REQUESTS | {"GetFileRequest", "ExportAuthorizationRequest"}
+    assert guard.FILE_CONNECTION_REQUESTS == {"ImportAuthorizationRequest", "GetFileRequest"}
     for name in ("SendMessageRequest", "GetDialogsRequest", "GetUsersRequest", "GetDifferenceRequest"):
         with pytest.raises(guard.BlockedRequest):
             guard.guarded_client_class({name})                     # can't be widened by the caller
@@ -296,7 +303,7 @@ def test_second_connections_and_policy_changes_are_refused():
         c = _client(guard.READER_REQUESTS, PINNED)
         with pytest.raises(guard.BlockedRequest):
             await c._call(SimpleNamespace(send=lambda *a, **k: None), _history(PEER))
-        for attempt in (c._borrow_exported_sender(2), c._create_exported_sender(2), c._get_cdn_client(None)):
+        for attempt in (c._file_sender(2), c.read_post_file(123, 1), c._borrow_exported_sender(2), c._create_exported_sender(2), c._get_cdn_client(None)):
             with pytest.raises(guard.BlockedRequest):
                 await attempt
     asyncio.run(go())

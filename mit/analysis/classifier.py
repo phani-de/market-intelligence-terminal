@@ -64,6 +64,9 @@ RULES: list[Rule] = [
                                           r"\bofs\b", r"\boffer for sale\b"]),
     Rule("capacity_capex", 45, "positive", [r"\bcommission(ed|ing)\b.*\b(plant|capacity|unit|line)\b", r"\bcapex\b",
                                             r"\bnew (plant|facility|capacity)\b", r"\bcommercial production\b"], amount_sensitive=True),
+    Rule("customer_loss", 58, "negative", [
+        r"\b(biggest|largest|key|major|top) (customer|client)s?\b.*\b(shift\w*|leav\w+|exit\w*|insourc\w+|mov\w+) ?(away|out|to)?\b",
+        r"\b(loses?|lost)\b.*\b(customer|client|contract)\b"]),
     Rule("approval_product", 50, "positive", [r"\busfda\b.*\b(approval|nod|eir)\b", r"\b(approval|nod)\b.*\b(launch|drug|product)\b",
                                               r"\blaunch(es|ed)?\b.*\b(product|drug|model)\b"], amount_sensitive=True),
     Rule("price_move_report", 45, "mixed", [r"\bshares? (surge|jump|rally|rallies|soar|crash|plunge|tank|slump|fall|rise)s?\b",
@@ -99,7 +102,12 @@ NOISE = [
 ]
 
 POS = r"\b(record|highest|jump|surge|rise|rises|rose|beat|upgrade|wins?|bags?|secures?|approval|growth|profit up|strong|rally)\b"
-NEG = r"\b(loss|decline|fall|falls|fell|plunge|crash|downgrade|penalty|demand|resign|cessation|default|fraud|warning|probe|lower circuit|miss|lower|impacted|weak|delay)\b"
+NEG = r"\b(loss|decline|fall|falls|fell|plunge|crash|downgrade|penalty|resign|cessation|default|fraud|warning|probe|lower circuit|miss|lower|impacted|weak|delay)\b"
+# "up 29% YoY", "+23%" and "down 16.5%", "-8%": what the figures themselves say
+UP = re.compile(r"\b(?:up|rises?|rose|grew|grows?|jumps?|climbs?|increased)\s+(?:by\s+)?\d+(?:\.\d+)?\s?%|(?<![\w.])\+\d+(?:\.\d+)?\s?%", re.I)
+DOWN = re.compile(r"\b(?:down|declin\w+|fell|falls?|drops?|dropped|slips?|decreased)\s+(?:by\s+)?\d+(?:\.\d+)?\s?%|(?<![\w.])[-–]\d+(?:\.\d+)?\s?%", re.I)
+# the channel says it outright: "NEGATIVE FOR DELHIVERY", "... In Focus - Positive"
+SAID = re.compile(r"\b(positive|negative)\s+for\b|[-–:]\s*(positive|negative)\s*$", re.I)
 NO_IMPACT = r"\b(no material impact|does not expect material impact|no impact on (the )?(operations|financial))\b"
 FLASH = r"(#justin|#newsalert|#breaking|\bbreaking\b|\bexclusive\b|\bsources\b|\bcnbc-?tv18\b|\bet ?now\b|\bndtv profit\b|\bsays\b)"
 MACRO = r"\b(rbi|repo rate|fed|tariff|gdp|inflation|fiscal deficit|budget|crude|rupee|fii|dii)\b"
@@ -229,11 +237,15 @@ class RuleClassifier:
                 reasons.append("reports a move that already happened")
 
         if direction in ("mixed", "unknown"):
-            p, n = len(re.findall(POS, low)), len(re.findall(NEG, low))
-            if p > n:
-                direction = "positive"
-            elif n > p:
-                direction = "negative"
+            def lean(t):
+                return (len(re.findall(POS, t)) + len(UP.findall(t))) - (len(re.findall(NEG, t)) + len(DOWN.findall(t)))
+            way = lean(item.headline.lower()) or lean(low)            # the headline decides; the body only if it is silent
+            if way:
+                direction = "positive" if way > 0 else "negative"
+        said = SAID.search(item.headline.strip())
+        if said:
+            direction = (said[1] or said[2]).lower()
+            reasons.append(f"the post itself calls it {direction}")
 
         return Verdict(max(0, min(100, score)), event, direction, reasons)
 
